@@ -1,0 +1,100 @@
+{
+  "case_id": "OSINT-EM-tarp_rampsof_icloud",
+  "collected_at_utc": "2026-12-02",
+  "target": {
+    "email": "tarp_rampsof@icloud.com",
+    "local_part": "tarp_rampsof",
+    "domain": "icloud.com",
+    "provider": "Apple iCloud Mail",
+    "hide_my_email": false,
+    "syntax_valid": true,
+    "mx": ["mx01.mail.icloud.com", "mx02.mail.icloud.com"],
+    "gravatar_md5": "cb9fe155a73985bbbe67486948aab207",
+    "gravatar_profile": false
+  },
+  "username_analysis": {
+    "handle": "tarp_rampsof",
+    "tokens": ["tarp", "rampsof"],
+    "semantic_hypotheses": [
+      "industrial truck tarp / tarp-return-ramp niche",
+      "skate mini-ramp tarp cover hobby phrasing"
+    ],
+    "related_domains_no_dns": [
+      "tarpramps.com",
+      "tarpsof.com",
+      "rampsof.com",
+      "tarp-ramps.com",
+      "tarprampsof.com",
+      "tarp-rampsof.com"
+    ]
+  },
+  "public_footprint": {
+    "exact_email_web_hits": false,
+    "exact_username_attributable_accounts": [],
+    "false_positives": [
+      {
+        "site": "musicbrainz.org",
+        "url": "https://musicbrainz.org/user/tarp_rampsof",
+        "note": "Maigret claimed; HTTP 404 Editor not found"
+      }
+    ],
+    "weak_or_empty_stubs": [
+      {
+        "site": "telegram",
+        "url": "https://t.me/tarp_rampsof",
+        "note": "Default logo, empty description; not treated as confirmed profile"
+      }
+    ],
+    "confirmed_absent_username": [
+      "github.com",
+      "keybase.io",
+      "twitter.com / x.com",
+      "steamcommunity.com/id",
+      "pastebin.com/u",
+      "spotify.com/user",
+      "pinterest.com (user not found)",
+      "instagram (API page not found)"
+    ]
+  },
+  "holehe": {
+    "authentic_positive_hits": [],
+    "confirmed_not_registered_sample": [
+      "adobe.com",
+      "amazon.com",
+      "archive.org",
+      "docker.com",
+      "flickr.com",
+      "en.gravatar.com",
+      "hubspot.com",
+      "lastpass.com",
+      "office365.com",
+      "protonmail.ch",
+      "spotify.com",
+      "twitter.com",
+      "wattpad.com",
+      "zoho.com"
+    ],
+    "rate_limited_many": true
+  },
+  "maigret": {
+    "sites_scanned_approx": 511,
+    "verified_accounts": 0
+  },
+  "breaches": {
+    "hibp": "api_key_required",
+    "status": "unknown"
+  },
+  "identity": {
+    "owner_name": null,
+    "phone": null,
+    "address": null,
+    "employer": null,
+    "apple_mailbox_exists": null
+  },
+  "confidence": {
+    "format_and_mx": "high",
+    "no_public_indexed_footprint": "high",
+    "mailbox_existence_at_apple": "unknown",
+    "owner_identity": "unresolved"
+  }
+}
