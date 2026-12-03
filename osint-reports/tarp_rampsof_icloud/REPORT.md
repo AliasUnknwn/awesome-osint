@@ -5,7 +5,7 @@
 | **Case ID** | `OSINT-EM-tarp_rampsof_icloud` |
 | **Target** | `tarp_rampsof@icloud.com` |
 | **Authorization** | Investigation requested by operator (stated OSINT task) |
-| **Collection window** | 2026-12-02 (UTC) |
+| **Collection window** | 2026-12-02 (UTC); next-step pass same day |
 | **Classification** | Open-source / public data only |
 | **Analyst** | Cursor cloud agent |
 
@@ -19,9 +19,11 @@ Target is a **syntactically valid Apple iCloud Mail address** (`local@icloud.com
 
 **Holehe** (where not rate-limited) returned **no positive “email used” hits**; it confirmed the address is **not registered** on multiple major services (see §5). **Maigret** username sweep across 500+ sites returned **no verified accounts** (one MusicBrainz hit was a **false positive / 404**).
 
-**Mailbox existence on Apple** could **not** be confirmed or denied from open sources (Apple does not expose a public deliverability/existence API). Absence of public footprint does **not** prove the mailbox is unused.
+**Next-step pass (see §11):** Hudson Rock reports **no info-stealer association**; LeakCheck public + h8mail free sources report **no breach/compromise hits**; mailcheck.ai confirms MX/professional mailbox provider metadata (not mailbox existence); direct SMTP RCPT to Apple **timed out** from this host; `@me.com` / `@mac.com` variants show the same Holehe negatives. Weak brand pivot: **rampsofamerica.com** (GoDaddy, created **2024-11-22**, “Launching Soon”) — **no proven link** to this email.
 
-**Confidence:** High for format/domain/MX; High for “no indexed public footprint of this string”; Low for Apple-side mailbox status and owner identity (**unresolved**).
+**Mailbox existence on Apple** remains **unknown**. Owner identity remains **unresolved**.
+
+**Confidence:** High for format/domain/MX and no indexed public footprint; Medium for “no free-source breach/stealer hit”; Low for Apple-side mailbox status and owner identity.
 
 ---
 
@@ -141,14 +143,16 @@ Adobe · Amazon · Archive.org · Docker · Envato · Flickr · Gravatar · HubS
 
 ---
 
-## 8. Recommended next steps (authorized / lawful)
+## 8. Remaining next steps (need keys / access)
 
-1. **HIBP / DeHashed / LeakCheck** with licensed API keys for breach correlation  
-2. **Paid email verification** (Reacher, EmailHippo, etc.) for SMTP-level existence (still imperfect for catch-all / Apple greylisting)  
-3. **Epieos / OSINT Industries / similar** dashboard lookups if licensed  
-4. First-party correlation: CRM, Apple Business Manager, support tickets, invoices mentioning this address  
-5. If lawful process exists: Apple legal request channels (not OSINT)  
-6. Monitor for future indexing of `"tarp_rampsof@icloud.com"` and `"tarp_rampsof"`
+Completed free/next-step work is in **§11**. Still blocked without credentials or first-party data:
+
+1. **HIBP / DeHashed / LeakCheck paid API** (full breach corpus)  
+2. **Paid interactive SMTP verifier** that can reach Apple (Hunter credits, Reacher, EmailHippo) — this host’s port-25 probes timed out  
+3. **Epieos / OSINT Industries** licensed dashboards  
+4. First-party correlation: CRM, tickets, invoices, Apple Business Manager  
+5. Lawful process to Apple (not OSINT)  
+6. Continued monitoring of `"tarp_rampsof@icloud.com"` / `tarp_rampsof` / `rampsofamerica.com`
 
 ---
 
@@ -156,9 +160,14 @@ Adobe · Amazon · Archive.org · Docker · Envato · Flickr · Gravatar · HubS
 
 - Python `email-validator`, `dnspython` / `dig` (MX/SPF)
 - Gravatar hash lookup
-- Holehe (`megadose/holehe`)
+- Holehe (`megadose/holehe`) — including `@me.com` / `@mac.com` variants
 - Maigret 0.6.7
+- h8mail (free/public sources)
+- Hudson Rock Cavalier free OSINT API
+- LeakCheck public API
+- mailcheck.ai email metadata API
 - Direct HTTP probes: GitHub, Steam, Telegram, Instagram, Pinterest, Twitch, Duolingo, Mastodon, Spotify, etc.
+- WHOIS/whois.vu for `rampsofamerica.com`
 - Cursor WebSearch / WebFetch
 - Apple Support documentation on `@icloud.com` / `@me.com` / `@mac.com` aliases
 
@@ -170,5 +179,54 @@ Adobe · Amazon · Archive.org · Docker · Envato · Flickr · Gravatar · HubS
 | --- | --- |
 | This report | `osint-reports/tarp_rampsof_icloud/REPORT.md` |
 | Machine-readable summary | `osint-reports/tarp_rampsof_icloud/findings.json` |
+
+---
+
+## 11. Next-step pass results (executed)
+
+### 11.1 Breach / stealer / paste
+
+| Source | Result |
+| --- | --- |
+| **Hudson Rock** `search-by-email` | **Not associated** with a computer infected by an info-stealer; `stealers: []` |
+| **LeakCheck** public API | `{"success": false, "error": "Not found"}` |
+| **h8mail** (free/public) | **Not Compromised** / no results (Scylla down; Hunter public API error) |
+| **HIBP** | API key required / web 403 from this environment — **not completed** |
+| **DeHashed / IntelX** | Auth or 405 — **not completed** |
+
+### 11.2 Deliverability / existence
+
+| Source | Result |
+| --- | --- |
+| **mailcheck.ai** | `mx: true`, provider iCloud (professional grade), `disposable: false`, `public_domain: true`, `spam: false`, `alias: false` — **domain/MX hygiene only**, not RCPT proof |
+| **SMTP** to `mx01/mx02.mail.icloud.com:25` | **Timeout** from this host (Apple/network filtered) |
+| **Hunter Email Verifier** | UI requires interactive free check; automated scrape did not return a status for this address |
+| **WhoisXML email API** | API key required |
+
+### 11.3 Legacy Apple domains
+
+Holehe on `tarp_rampsof@me.com` and `tarp_rampsof@mac.com`: **no authentic `[+]` hits**; same style of `[-]` negatives (Amazon, Spotify, Twitter, Gravatar, Office365, Proton, etc.).
+
+### 11.4 Semantic business pivot — `rampsofamerica.com`
+
+| Field | Value |
+| --- | --- |
+| Site | https://rampsofamerica.com/ — **“Launching Soon”** + email signup |
+| Registrar | GoDaddy.com, LLC |
+| Created | **2024-11-22** |
+| Expires | **2027-11-22** |
+| NS | `ns59/ns60.domaincontrol.com` |
+| A | `76.223.105.230`, `13.248.243.5` (GoDaddy parking/builder pattern) |
+| Link to target email | **Not established** (no WHOIS email, no site contact using `tarp_rampsof@icloud.com`) |
+| Corp filings named “Ramps of America” | **No clear active match**; do not confuse with FL **ON RAMP OF AMERICA INC** (inactive) or **RAMPS, LLC** / Amramp |
+
+Treat as a **low-confidence naming hypothesis** only (`rampsof` ≈ “ramps of”).
+
+### 11.5 Outcome of next-step pass
+
+- Strengthens assessment that the address has **minimal third-party / stealer / free-breach exposure**
+- Still **does not name an owner**
+- Still **does not prove** the iCloud mailbox is live
+- Remaining high-value moves require **paid APIs** or **first-party records**
 
 **Disclaimer:** Public OSINT only. Negative results are time-bound and tool-limited. Do not treat unresolved Apple mailbox status as proof of non-existence.
